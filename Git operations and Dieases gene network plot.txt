@@ -1,0 +1,105 @@
+Question 1: Git Operations (10 Marks)
+
+1(a) Initialize a Repository (2 Marks)
+
+Aim:
+To create a new directory and initialize a Git repository.
+
+Commands:
+
+mkdir git-sessional
+cd git-sessional
+git init
+
+Output:
+A .git directory is created indicating successful initialization.
+
+Result:
+Git repository successfully initialized in git-sessional.
+
+
+---
+
+1(b) Track and Commit a File (4 Marks)
+
+Aim:
+To create a file, track it, and commit it to the repository.
+
+Commands:
+
+echo "This file contains sessional exam notes." > exam.txt
+git status
+git add exam.txt
+git commit -m "Initial commit: added notes.txt"
+
+Output:
+
+git status shows exam.txt as staged
+
+Commit created successfully
+
+
+Result:
+The file exam.txt is successfully tracked and committed.
+
+
+---
+
+1(c) Branching (4 Marks)
+
+Aim:
+To create a new branch, switch to it, and commit changes.
+
+Commands:
+
+git branch feature-update
+git checkout feature-update
+echo "Additional notes added in feature branch." >> exam.txt
+git add exam.txt
+git commit -m "Updated notes in feature branch"
+
+Output:
+
+Branch switched to feature-update
+
+New commit created
+
+
+Result:
+Changes committed successfully in the feature-update branch.
+
+
+
+
+
+Question 2: Disease Gene Network Bar Plot (5 Marks)
+
+genes <- read.table("genelist.txt", header = FALSE)
+gene_symbols <- genes$V1
+entrez_ids <- bitr(gene_symbols,
+                   fromType = "SYMBOL",
+                   toType = "ENTREZID",
+                   OrgDb = org.Hs.eg.db)
+
+entrez_gene_ids <- entrez_ids$ENTREZID
+
+library(DOSE)
+
+disease_enrich <- enrichDGN( 
+  gene          = entrez_gene_ids,
+  pvalueCutoff  = 0.05,
+  qvalueCutoff  = 0.05
+)
+
+
+df <- as.data.frame(disease_enrich)
+  ggplot(df[1:10, ], aes(x = reorder(Description, Count), y = Count)) +
+  geom_bar(stat = "identity", fill = "steelblue") +
+  coord_flip() +
+  xlab("Disease") +
+  ylab("Gene Count") +
+  ggtitle("Disease Gene Network Enrichment")
+
+
+
+
